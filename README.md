@@ -36,7 +36,7 @@ To have a project offer the marketplace and its plugins to everyone who opens it
 
 | Plugin | What it does | Repository |
 | :--- | :--- | :--- |
-| `hardware-review` | Reviews a KiCad PCB / PCBA and its JLCPCB order files before ordering (check, review, audit), and checks the fab's returned CAM files. | [hardware-review-skill](https://github.com/far-north-tech/hardware-review-skill) |
+| `hardware-review` | Reviews a KiCad PCB / PCBA and its JLCPCB order files before ordering (check, review, audit), and checks the fab's returned CAM files. | [hardware-skills](https://github.com/far-north-tech/hardware-skills) |
 
 ## Adding a plugin
 
