@@ -50,6 +50,10 @@ To have a project offer the marketplace and its plugins to everyone who opens it
 An entry follows the plugin repository's default branch. To pin a release, add `"ref": "<tag>"` (or `"sha"`) to its
 `source`.
 
+## Security
+
+Report a security problem privately, as described in [SECURITY.md](SECURITY.md).
+
 ## License
 
 Copyright (C) 2026 simonsben
