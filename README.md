@@ -10,10 +10,10 @@ Add the marketplace once, then install plugins from it:
 
 ```sh
 claude plugin marketplace add far-north-tech/plugin-marketplace
-claude plugin install hardware-review@far-north-tech
+claude plugin install hardware-skills@far-north-tech
 ```
 
-(or `/plugin marketplace add far-north-tech/plugin-marketplace` and `/plugin install hardware-review@far-north-tech` in a
+(or `/plugin marketplace add far-north-tech/plugin-marketplace` and `/plugin install hardware-skills@far-north-tech` in a
 session). `claude plugin marketplace update far-north-tech` fetches the latest list.
 
 To have a project offer the marketplace and its plugins to everyone who opens it, add to the project's
@@ -27,7 +27,7 @@ To have a project offer the marketplace and its plugins to everyone who opens it
     }
   },
   "enabledPlugins": {
-    "hardware-review@far-north-tech": true
+    "hardware-skills@far-north-tech": true
   }
 }
 ```
@@ -36,7 +36,7 @@ To have a project offer the marketplace and its plugins to everyone who opens it
 
 | Plugin | What it does | Repository |
 | :--- | :--- | :--- |
-| `hardware-review` | Reviews a KiCad PCB / PCBA and its JLCPCB order files before ordering (check, review, audit), and checks the fab's returned CAM files. | [hardware-skills](https://github.com/far-north-tech/hardware-skills) |
+| `hardware-skills` | Hardware design skills. `pcba-review` reviews a KiCad PCB / PCBA and its JLCPCB order files before ordering (check, review, audit), and checks the fab's returned CAM files. | [hardware-skills](https://github.com/far-north-tech/hardware-skills) |
 
 ## Adding a plugin
 

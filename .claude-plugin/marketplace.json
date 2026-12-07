@@ -6,12 +6,12 @@
   },
   "plugins": [
     {
-      "name": "hardware-review",
+      "name": "hardware-skills",
       "source": {
         "source": "github",
         "repo": "far-north-tech/hardware-skills"
       },
-      "description": "Review a KiCad PCB / PCBA and its JLCPCB order files before ordering: check, review or audit, plus a check of the fab's returned CAM files.",
+      "description": "Hardware design skills: pcba-review reviews a KiCad PCB / PCBA and its JLCPCB order files before ordering (check, review or audit), plus a check of the fab's returned CAM files.",
       "category": "development"
     }
   ]
