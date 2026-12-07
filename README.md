@@ -40,10 +40,10 @@ To have a project offer the marketplace and its plugins to everyone who opens it
 
 ## Adding a plugin
 
-1. Make the plugin's repository public, with its own README, license and CI.
-2. Add an entry to `plugins` in `.claude-plugin/marketplace.json`, with a `github` source for the repository. If the
-   repository has no `.claude-plugin/plugin.json`, the entry is the plugin's manifest: list its components (for
-   example `"skills": ["./my-skill"]`, relative to the repository's root).
+1. Make the plugin's repository public, with its own README, license, CI and `.claude-plugin/plugin.json` (the
+   plugin's manifest: name, description, license, keywords and its components, such as `"skills": ["./my-skill"]`).
+2. Add an entry to `plugins` in `.claude-plugin/marketplace.json`: the plugin's name, a `github` source for the
+   repository, a one-line description for the listing and a category. Everything else comes from `plugin.json`.
 3. Add a row to the table above.
 4. Check it: `claude plugin validate . --strict`. CI runs the same check and installs every plugin listed.
 
