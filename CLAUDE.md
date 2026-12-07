@@ -5,9 +5,9 @@ lists plugins, each with a `github` source pointing at the plugin's own reposito
 
 - The marketplace's name is `far-north-tech`, so plugins install as `<plugin>@far-north-tech`. Renaming it breaks
   every existing install and every project's `extraKnownMarketplaces` / `enabledPlugins`.
-- Plugin repositories without a `plugin.json` (like `hardware-skills`) take their manifest from the entry here:
-  `skills`, `commands`, `agents` and so on, as paths relative to the plugin repository's root. Keep those in step with
-  the plugin repository's own `.claude-plugin/marketplace.json`.
+- Each plugin repository describes itself in its own `.claude-plugin/plugin.json` (components, license, keywords). An
+  entry here only names the plugin and gives its `github` source, a description for the listing and a category: don't
+  copy the manifest's fields into it.
 - Keep the README's plugin table in step with `marketplace.json`.
 - Check changes with `claude plugin validate . --strict`.
 - `.github/workflows/ci.yml` validates the marketplace and installs every plugin listed from GitHub, so a plugin's
