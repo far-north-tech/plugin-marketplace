@@ -9,11 +9,11 @@ plugin lives in its own repository; this one only lists them, in
 Add the marketplace once, then install plugins from it:
 
 ```sh
-claude plugin marketplace add far-north-tech/claude-plugins
+claude plugin marketplace add far-north-tech/plugin-marketplace
 claude plugin install hardware-review@far-north-tech
 ```
 
-(or `/plugin marketplace add far-north-tech/claude-plugins` and `/plugin install hardware-review@far-north-tech` in a
+(or `/plugin marketplace add far-north-tech/plugin-marketplace` and `/plugin install hardware-review@far-north-tech` in a
 session). `claude plugin marketplace update far-north-tech` fetches the latest list.
 
 To have a project offer the marketplace and its plugins to everyone who opens it, add to the project's
@@ -23,7 +23,7 @@ To have a project offer the marketplace and its plugins to everyone who opens it
 {
   "extraKnownMarketplaces": {
     "far-north-tech": {
-      "source": { "source": "github", "repo": "far-north-tech/claude-plugins" }
+      "source": { "source": "github", "repo": "far-north-tech/plugin-marketplace" }
     }
   },
   "enabledPlugins": {
