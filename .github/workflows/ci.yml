@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # Weekly, to catch a plugin repository that moved, went private or broke its layout.
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Claude Code in CI: no updates, no telemetry.
+  DISABLE_AUTOUPDATER: "1"
+  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+  GIT_TERMINAL_PROMPT: "0"
+
+jobs:
+  marketplace:
+    name: Marketplace
+    runs-on: ubuntu-latest
+    steps:
+      # v6.0.3 or later: earlier versions cannot check out a SHA-256 repository like this one.
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+      - name: Install Claude Code
+        run: npm install --global @anthropic-ai/claude-code
+      - name: Validate the marketplace
+        run: claude plugin validate . --strict
+      - name: Install every plugin listed
+        run: |
+          export HOME="$RUNNER_TEMP/home"
+          mkdir -p "$HOME"
+          claude plugin marketplace add "$GITHUB_WORKSPACE"
+          marketplace="$(jq -r .name .claude-plugin/marketplace.json)"
+          for plugin in $(jq -r '.plugins[].name' .claude-plugin/marketplace.json); do
+            claude plugin install "$plugin@$marketplace"
+          done
+          claude plugin list
