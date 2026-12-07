@@ -10,6 +10,6 @@ renamed or taken-over repository, or a source that resolves somewhere unexpected
 that could change what is listed.
 
 A problem in a plugin itself goes to that plugin's repository, as its own `SECURITY.md` describes: for
-`hardware-review`, [far-north-tech/hardware-skills](https://github.com/far-north-tech/hardware-skills).
+`hardware-skills`, [far-north-tech/hardware-skills](https://github.com/far-north-tech/hardware-skills).
 
 Only the latest commit on `main` is supported.
